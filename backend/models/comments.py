@@ -12,12 +12,12 @@ class CommentCreate(CommentBase):
     pass
 
 class CommentDB(CommentBase):
-    id: PyObjectId = Field(default_factory=PyObjectId, alias="_id")
-    post_id: PyObjectId = Field(...)
-    author_id: PyObjectId = Field(...)
+    id: PyObjectId = Field(alias="_id")  # No default_factory, since existing comments have _id
+    post_id: PyObjectId
+    author_id: Optional[PyObjectId] = None  # Make author_id optional
     created_at: datetime = Field(default_factory=datetime.utcnow)
 
     class Config:
-        populate_by_name = True
+        allow_population_by_field_name = True  # Fixed typo: was populate_by_name
         arbitrary_types_allowed = True
-        json_encoders = {ObjectId: str, PyObjectId: str}
+        json_encoders = {ObjectId: str}

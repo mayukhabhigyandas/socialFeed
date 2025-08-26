@@ -30,4 +30,5 @@ async def add_comment(post_id: str, comment: CommentCreate, current_user: dict =
 async def get_comments(post_id: str):
     cursor = comments_collection.find({"post_id": ObjectId(post_id)}).sort("created_at", -1)
     comments = await cursor.to_list(length=None)
+    print(comments)
     return comments
