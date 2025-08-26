@@ -42,8 +42,8 @@ function Profile() {
     if (!id || !userProfile) return
     try {
       const updatedData = {
-        ...userProfile,      // keep all existing fields
-        name: formData.name, // overwrite editable ones
+        ...userProfile,      
+        name: formData.name, 
         bio: formData.bio,
       }
 

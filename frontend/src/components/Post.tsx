@@ -66,7 +66,10 @@ function Post({ post, onReaction }: PostProps) {
     if (!showComments) {
       setLoadingComments(true);
       try {
+        console.log('Fetching comments for post:', post);
+        console.log('Fetching comments for post:', post._id);
         const res = await postsAPI.getComments(post._id);
+        console.log('Fetched comments:', res.data);
         setComments(res.data);
       } catch (err) {
         console.error('Error fetching comments:', err);

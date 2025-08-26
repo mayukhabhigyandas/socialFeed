@@ -1,6 +1,7 @@
 import  axios from 'axios'
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000";
+// const API_BASE_URL = "http://127.0.0.1:8000";
 
 const api = axios.create({
   baseURL: API_BASE_URL,
@@ -27,7 +28,7 @@ export const postsAPI = {
     api.post('/posts', { content, media_url }),
   reactToPost: (postId: string, type: 'like' | 'dislike') =>
     api.post(`/reactions/${postId}`, { type }).then(res => res.data),
-  getComments: (postId: string) => api.get(`/comments/${postId}`), // GET comments
+  getComments: (postId: string) => api.get(`/comments/${postId}`), 
   addComment: (postId: string, text: string) =>
     api.post(`/comments/${postId}`, { text }).then(res => res.data),
 }
@@ -36,7 +37,7 @@ export const usersAPI = {
   getUserById: (id: string) => api.get(`/profile/${id}`),
   updateUser: (id: string, data: any) =>
   api.put(`/profile/${id}`, {
-    ...data,   // make sure it matches your Profile model
+    ...data,   
   }).then(res => res.data),
 }
 

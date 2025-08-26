@@ -10,10 +10,16 @@ from api.reaction.reaction import router as reactions_router
 
 app = FastAPI()
 
+origins = [
+    "http://localhost:5173",
+    "https://socialhub-uo8g.onrender.com",
+]
+
+
 # Add CORS middleware
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Adjust this to your frontend URL
+    allow_origins=origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

@@ -14,7 +14,6 @@ function Login() {
     mutationFn: authAPI.login,
     onSuccess: (response) => {
       const { access_token, user, email, id } = response.data
-      // Store user info properly in context
       login(access_token, { id, name: user, email })
       navigate('/feed')
     },
@@ -25,7 +24,6 @@ function Login() {
 
   const handleSubmit = (data: { email: string; password: string }) => {
     setError('')
-    // Only send email + password to backend
     loginMutation.mutate({
       email: data.email,
       password: data.password,
